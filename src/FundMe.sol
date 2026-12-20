@@ -40,7 +40,7 @@ contract FundMe {
 
     function cheaperWithdraw() public onlyOwner {
         uint256 fundersLength = s_funders.length;
-        for(uint256 funderIndex = 0; funderIndex < fundersLength; funderIndex++) {
+        for (uint256 funderIndex = 0; funderIndex < fundersLength; funderIndex++) {
             address funder = s_funders[funderIndex];
             s_addressToAmountFunded[funder] = 0;
         }
@@ -93,7 +93,7 @@ contract FundMe {
     function getFunder(uint256 index) external view returns (address) {
         return s_funders[index];
     }
-    
+
     function getOwner() external view returns (address) {
         return i_owner;
     }

@@ -36,5 +36,4 @@ contract WithdrawFundMe is Script {
         withdrawFundMe(mostRecentlyDeployed);
         vm.stopBroadcast();
     }
-
 }

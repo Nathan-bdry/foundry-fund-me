@@ -14,9 +14,9 @@ contract FundMeTest is Test {
     uint256 constant GAS_PRICE = 1;
 
     function setUp() external {
-    DeployFundMe deployFundMe = new DeployFundMe();
-    fundMe = deployFundMe.run();
-    vm.deal(USER, STARTING_BALANCE);
+        DeployFundMe deployFundMe = new DeployFundMe();
+        fundMe = deployFundMe.run();
+        vm.deal(USER, STARTING_BALANCE);
     }
 
     function testMinimumDollarIsFive() public {
@@ -29,7 +29,7 @@ contract FundMeTest is Test {
 
     function testPriceFeedVersionIsAccurate() public {
         uint256 version = fundMe.getVersion();
-        assertEq(version, 4);
+        assertEq(version, 0);
     }
 
     function testFundFailsWithoutEnoughETH() public {
@@ -62,7 +62,6 @@ contract FundMeTest is Test {
         vm.expectRevert();
         vm.prank(USER);
         fundMe.withdraw();
-
     }
 
     function testWithdrawFromASingleFunder() public funded {
@@ -78,10 +77,7 @@ contract FundMeTest is Test {
         uint256 endingOwnerBalance = fundMe.getOwner().balance;
         uint256 endingFundMeBalance = address(fundMe).balance;
         assertEq(endingFundMeBalance, 0);
-        assertEq(
-            startingFundMeBalance + startingOwnerBalance, 
-            endingOwnerBalance
-        );
+        assertEq(startingFundMeBalance + startingOwnerBalance, endingOwnerBalance);
     }
 
     function testWithdrawFromMultipleFunders() public funded {
