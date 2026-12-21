@@ -51,7 +51,7 @@ This project also covers Foundry workflows used throughout the course: compiling
 ## Quickstart
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Nathan-bdry/foundry-fund-me.git
 cd foundry-fund-me
 cp .env.example .env
 make
